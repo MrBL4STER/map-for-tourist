@@ -1,0 +1,721 @@
+/* ==================== MAIN MAP CONTAINER ==================== */
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #e8e8e8;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  background: #f0f0f0;
+  z-index: 1;
+}
+
+/* ==================== CUSTOM MARKERS ==================== */
+.custom-marker {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Start Marker */
+.start-marker {
+  background: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.marker-start {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  border: 2px solid white;
+  animation: markerPulse 2s infinite;
+  transition: transform 0.2s;
+}
+
+.marker-start:hover {
+  transform: scale(1.1);
+}
+
+/* End Marker */
+.end-marker {
+  background: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.marker-end {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  border: 2px solid white;
+  transition: transform 0.2s;
+}
+
+.marker-end:hover {
+  transform: scale(1.1);
+}
+
+/* Waypoint Marker */
+.waypoint-marker {
+  background: none;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.2));
+}
+
+.marker-waypoint {
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #667eea, #5a67d8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  border: 2px solid white;
+  transition: all 0.2s;
+}
+
+.marker-waypoint:hover {
+  transform: scale(1.15);
+  background: linear-gradient(135deg, #5a67d8, #4c51bf);
+}
+
+/* Temporary Marker for Drawing */
+.temp-marker {
+  background: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.temp-marker-dot {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #ffaa44, #ff8800);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 6px rgba(0,0,0,0.5);
+  animation: tempMarkerPulse 1s ease-in-out infinite;
+  cursor: pointer;
+}
+
+/* ==================== ROUTE LINES ==================== */
+.route-line {
+  stroke-dasharray: 8, 8;
+  animation: dashMove 30s linear infinite;
+  transition: all 0.3s;
+}
+
+.selected-route {
+  filter: drop-shadow(0 0 6px rgba(255, 68, 68, 0.6));
+  transition: all 0.3s;
+}
+
+.temp-polyline {
+  stroke-dasharray: 8, 8;
+  filter: drop-shadow(0 0 4px rgba(255, 170, 68, 0.5));
+  animation: dashMove 15s linear infinite;
+}
+
+/* Route Line Hover Effect */
+.leaflet-interactive:hover {
+  stroke-width: 5px !important;
+  filter: brightness(1.1);
+  cursor: pointer;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes markerPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    transform: scale(1);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(76, 175, 80, 0);
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes tempMarkerPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 2px rgba(102, 126, 234, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 8px rgba(102, 126, 234, 0.8);
+  }
+  100% {
+    text-shadow: 0 0 2px rgba(102, 126, 234, 0.5);
+  }
+}
+
+/* ==================== DRAWING CONTROLS PANEL ==================== */
+.drawing-controls-panel {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.85));
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 14px 24px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: slideUp 0.3s ease;
+}
+
+.drawing-info {
+  display: flex;
+  gap: 20px;
+  color: white;
+  font-weight: 500;
+}
+
+.drawing-badge {
+  background: linear-gradient(135deg, #ffaa44, #ff8800);
+  color: #333;
+  padding: 6px 14px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.points-count {
+  font-size: 14px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.drawing-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.drawing-btn {
+  padding: 8px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  color: white;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.save-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #45a049, #3d8b40);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.save-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.save-btn:disabled {
+  background: linear-gradient(135deg, #999, #777);
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.cancel-btn {
+  background: linear-gradient(135deg, #f44336, #da190b);
+  color: white;
+  box-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+}
+
+.cancel-btn:hover {
+  background: linear-gradient(135deg, #da190b, #c21807);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+.cancel-btn:active {
+  transform: translateY(0);
+}
+
+/* ==================== ROUTE INFO PANEL ==================== */
+.route-info-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(135deg, white, #fafafa);
+  border-radius: 14px;
+  padding: 14px 22px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  border-left: 5px solid #667eea;
+  animation: slideIn 0.3s ease;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s;
+}
+
+.route-info-panel:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.route-info-content h4 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.route-stats-mini {
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  color: #666;
+}
+
+.route-stats-mini span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f5f5f5;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ==================== HELP TOOLTIP ==================== */
+.help-tooltip {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.75));
+  backdrop-filter: blur(8px);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 28px;
+  font-size: 13px;
+  z-index: 1000;
+  pointer-events: none;
+  animation: fadeInOut 4s ease-in-out;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== POPUP STYLES ==================== */
+.route-popup {
+  font-size: 13px;
+  line-height: 1.6;
+  min-width: 170px;
+  padding: 4px;
+}
+
+.route-popup strong {
+  color: #667eea;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.point-popup {
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 4px;
+}
+
+.point-popup strong {
+  color: #667eea;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Custom Leaflet Popup Styling */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, white, #fefefe);
+}
+
+.leaflet-popup-tip {
+  background: white;
+}
+
+/* ==================== LOADING SPINNER ==================== */
+.map-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f0f0f0;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* ==================== ZOOM CONTROL STYLES ==================== */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.leaflet-control-zoom a {
+  background: white !important;
+  color: #667eea !important;
+  font-weight: bold !important;
+  transition: all 0.2s !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #667eea !important;
+  color: white !important;
+}
+
+/* ==================== SCALE CONTROL ==================== */
+.leaflet-control-scale {
+  background: rgba(255, 255, 255, 0.9) !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1024px) {
+  .drawing-controls-panel {
+    padding: 12px 20px;
+    gap: 16px;
+  }
+  
+  .drawing-btn {
+    padding: 6px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .drawing-controls-panel {
+    flex-direction: column;
+    bottom: 16px;
+    padding: 14px;
+    width: calc(100% - 32px);
+    gap: 12px;
+  }
+  
+  .drawing-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  
+  .drawing-buttons {
+    width: 100%;
+    gap: 10px;
+  }
+  
+  .drawing-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  .route-info-panel {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: calc(100% - 24px);
+    padding: 12px 16px;
+  }
+  
+  .route-info-content h4 {
+    font-size: 14px;
+  }
+  
+  .route-stats-mini {
+    gap: 12px;
+    font-size: 11px;
+  }
+  
+  .help-tooltip {
+    bottom: 12px;
+    right: 12px;
+    font-size: 11px;
+    padding: 6px 14px;
+  }
+  
+  .marker-start, .marker-end {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+  
+  .marker-waypoint {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .drawing-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+  
+  .points-count {
+    font-size: 12px;
+  }
+  
+  .route-stats-mini span {
+    padding: 3px 8px;
+  }
+  
+  .leaflet-popup-content {
+    margin: 8px;
+    min-width: 120px;
+  }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  .drawing-controls-panel,
+  .map-controls,
+  .help-tooltip {
+    display: none;
+  }
+  
+  .map {
+    height: 100vh;
+  }
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.map-highlight {
+  filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.8));
+  transition: filter 0.3s;
+}
+
+.map-dim {
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.map-text-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ==================== SCROLLBAR STYLES ==================== */
+.leaflet-popup-content::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.leaflet-popup-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.leaflet-popup-content::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 2px;
+}
+
+.leaflet-popup-content::-webkit-scrollbar-thumb:hover {
+  background: #667eea;
+}
+
+/* ==================== FOCUS STYLES ==================== */
+.control-btn:focus-visible,
+.drawing-btn:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* ==================== DRAG AND DROP STYLES ==================== */
+.map-drag-active {
+  cursor: grabbing !important;
+}
+
+.map-drop-active {
+  cursor: copy !important;
+}
+
+/* ==================== ERROR STATE ==================== */
+.map-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 20px 30px;
+  text-align: center;
+  z-index: 2000;
+}
+
+.map-error-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.map-error-message {
+  color: #dc2626;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.map-error-button {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.map-error-button:hover {
+  background: #b91c1c;
+}
